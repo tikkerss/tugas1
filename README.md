@@ -12,19 +12,19 @@ Saya melakukan proses secara bertahap dengan urutan :
 
 ---
 
-### 🔹 1. Median Filter (2x)
+### 1. Median Filter (2x)
 
 Saya menggunakan ini untuk menghilangkan salt-and-pepper noise. Median filter mengganti nilai piksel dengan nilai tengah dari tetangganya. Median filter dilakukan 2 kali untuk hasil yang lebih bersih namun saya memiliki asumsi kalau di aplikasikan berkali-kali mungkin dapat menghasilkan citra yang lebih baik tetapi terlalu berat untuk laptop saya.
 
 ---
 
-### 🔹 2. Gaussian Filter
+### 2. Gaussian Filter
 
 Saya menggunakan ini untuk mengurangi Gaussian noise, menghaluskan citra dan membantu smoothing tanpa terlalu merusak struktur. Saya juga memiliki asumsi jika hal ini dilakukan berkali-kali, maka hasil akan lebih baik tetapi proses terlalu lama.
 
 ---
 
-### 🔹 3. Histogram Matching (Histogram Specification)
+### 3. Histogram Matching (Histogram Specification)
 
 Saya menggunakan ini untuk memperbaiki kontras citra berdasarkan citra referensi. Dengan menggunakan CDF dari citra source dan citra target/referensi lalu mapping dilakukan dengan LUT. Hal ini dilakukan karena lebih stabil dibanding histogram equalization dan warna mendekati warna target/referensi.
 Contoh apabila menggunakan histogram equalization biasanya : 
@@ -32,13 +32,13 @@ Contoh apabila menggunakan histogram equalization biasanya :
 
 ---
 
-### 🔹 4. Gaussian Filter Lagi
+### 4. Gaussian Filter Lagi
 
 Setelah histogram matching, saya melakukan smoothing ulang untuk mengurangi noise.
 
 ---
 
-### 🔹 5. Sharpening (Kombinasi Unsharp + Laplacian)
+### 5. Sharpening (Kombinasi Unsharp + Laplacian)
 
 Saya menggunakan ini untuk meningkatkan ketajaman citra.
 
